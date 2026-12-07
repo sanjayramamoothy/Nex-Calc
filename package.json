@@ -1,0 +1,21 @@
+{
+  "name": "nexcalc",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "NexCalc — Professional multi-category calculator platform built with HTML5, CSS3, and modular Vanilla JavaScript.",
+  "main": "src/js/app.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run-tests.mjs"
+  },
+  "keywords": [
+    "calculator",
+    "scientific-calculator",
+    "gst-calculator",
+    "emi-calculator",
+    "income-tax-india",
+    "unit-converter"
+  ],
+  "author": "sanjayramamoorthy",
+  "license": "MIT"
+}
