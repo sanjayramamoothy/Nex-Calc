@@ -1,0 +1,6 @@
+server.js
+scripts/
+tests/
+README.md
+netlify.toml
+package.json

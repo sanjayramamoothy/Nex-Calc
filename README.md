@@ -18,7 +18,7 @@ NexCalc is a fast, accurate, zero-framework calculator platform built with **HTM
 calculator/
 ├── index.html                  # App shell & semantic layout
 ├── package.json                # Scripts (npm start, npm test)
-├── server.js                   # Zero-dependency Node static server
+├── scripts/dev-server.mjs      # Zero-dependency Node local dev server
 ├── vercel.json / netlify.toml  # Deployment configurations
 ├── assets/favicon.svg
 ├── src/

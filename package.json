@@ -3,9 +3,8 @@
   "version": "1.0.0",
   "type": "module",
   "description": "NexCalc — Professional multi-category calculator platform built with HTML5, CSS3, and modular Vanilla JavaScript.",
-  "main": "src/js/app.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node scripts/dev-server.mjs",
     "test": "node tests/run-tests.mjs"
   },
   "keywords": [

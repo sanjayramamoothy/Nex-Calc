@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const PORT = Number(process.env.PORT) || 8080;
-const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -19,8 +19,11 @@ const MIME_TYPES = {
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
-  const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
-  let filePath = path.join(ROOT_DIR, safePath === '/' || safePath === '\\' ? 'index.html' : safePath);
+  const safePath = path
+    .normalize(urlPath)
+    .replace(/^(\.\.[/\\])+/, '')
+    .replace(/^[/\\]+/, '');
+  let filePath = safePath ? path.join(ROOT_DIR, safePath) : path.join(ROOT_DIR, 'index.html');
 
   if (filePath !== ROOT_DIR && !filePath.startsWith(ROOT_DIR + path.sep)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -46,5 +49,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`NexCalc server running at http://localhost:${PORT}`);
+  console.log(`NexCalc dev server running at http://localhost:${PORT}`);
 });
